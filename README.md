@@ -9,7 +9,7 @@ Lance is a personal wellness monitor that uses your laptop webcam to track postu
 - **Live webcam monitoring** — captures frames every 3 seconds
 - **GPT-4o wellness analysis** — scores posture (0–100), detects eye strain, checks for water, assesses focus state, and flags environment issues
 - **Time-based reminders** — hydration timer (20 min), stand-up alerts (every 45 min), overwork warnings, posture streak detection, drowsiness detection, sudden absence / collapse risk
-- **Ollama coaching** — generates encouraging, actionable coaching messages locally (no data leaves your machine)
+- **Ollama coaching** — generates encouraging, actionable coaching messages locally (webcam frames are still sent to OpenAI for GPT-4o analysis)
 - **Real-time WebSocket push** — instant alerts to all connected clients
 - **Session Dashboard** — posture timeline, alert history, session KPIs
 - **Demo mode** — 5 built-in scenarios (Good Session, Poor Posture, Drowsy, Overwork, Sudden Absence)
@@ -175,6 +175,6 @@ Webcam → CameraFeed (React)
 ## Hackathon Notes
 
 - All OpenAI calls are made server-side — the API key never reaches the browser.
-- Ollama runs fully locally — frame data does not leave the machine.
+- Ollama coaching runs fully locally, but webcam frames are sent to OpenAI for GPT-4o analysis.
 - The incident store is in-memory; swap for SQLite/PostgreSQL for production.
 - `POST /reset-session` reinitialises the WellnessTracker timing state without restarting the server.
